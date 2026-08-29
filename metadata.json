@@ -1,0 +1,6 @@
+{
+  "name": "All-in-One AI Studio",
+  "description": "ஒருங்கிணைக்கப்பட்ட AI டாஷ்போர்ட் - Chat, Code, Image & Video Generator in Tamil & English.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
