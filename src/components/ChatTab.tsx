@@ -230,18 +230,29 @@ export const ChatTab: React.FC<ChatTabProps> = ({ lang, messages, setMessages })
         })
       });
 
-      const data = await response.json();
+      const responseBody = await response.text();
+      let data: { text?: string; error?: string } = {};
+
+      try {
+        data = responseBody ? JSON.parse(responseBody) : {};
+      } catch {
+        throw new Error(response.ok
+          ? 'AI service returned an invalid response.'
+          : `AI request failed (${response.status}).`);
+      }
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to get response');
+        throw new Error(data.error || `Failed to get response (${response.status})`);
       }
+
+      const responseText = data.text || 'மன்னிக்கவும், பதில் உருவாக்குவதில் சிக்கல் ஏற்பட்டது.';
 
       const aiMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         sender: 'ai',
-        text: data.text || 'மன்னிக்கவும், பதில் உருவாக்குவதில் சிக்கல் ஏற்பட்டது.',
+        text: responseText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        isCode: data.text.includes('```')
+        isCode: responseText.includes('```')
       };
 
       setMessages(prev => [...prev, aiMsg]);
